@@ -3,7 +3,7 @@
 ======================================== */
 
 .admin-sidebar {
-  height: 100vh;
+  height: 100%;
   min-height: 0;
 
   display: flex;
@@ -16,8 +16,11 @@
   border-right: 1px solid var(--color-sidebar-border);
 
   transition: width 0.25s ease;
+
   flex-shrink: 0;
   overflow-x: hidden;
+
+  z-index: 100;
 }
 
 .admin-sidebar.expanded {
@@ -48,13 +51,15 @@
   font-weight: 700;
 
   color: var(--color-sidebar-text);
-
   white-space: nowrap;
 }
 
-/* Botón expandir / contraer */
+/* ========================================
+   BOTONES
+======================================== */
 
-.sidebar-toggle {
+.sidebar-toggle,
+.sidebar-mobile-close {
   width: 40px;
   height: 40px;
 
@@ -76,9 +81,16 @@
     color 0.2s ease;
 }
 
-.sidebar-toggle:hover {
+.sidebar-toggle:hover,
+.sidebar-mobile-close:hover {
   background-color: var(--color-sidebar-hover);
   color: var(--color-sidebar-text);
+}
+
+.sidebar-mobile-toggle,
+.sidebar-mobile-close,
+.sidebar-mobile-overlay {
+  display: none;
 }
 
 /* ========================================
@@ -114,22 +126,16 @@
     color 0.2s ease;
 }
 
-/* Iconos */
-
 .sidebar-link i {
   font-size: 19px;
   min-width: 20px;
   text-align: center;
 }
 
-/* Hover */
-
 .sidebar-link:hover {
   background-color: var(--color-sidebar-hover);
   color: var(--color-sidebar-text);
 }
-
-/* Ruta activa */
 
 .sidebar-link.active {
   background-color: var(--color-sidebar-active);
@@ -145,6 +151,10 @@
   justify-content: center;
 }
 
+.admin-sidebar.collapsed .sidebar-header h2 {
+  display: none;
+}
+
 .admin-sidebar.collapsed .sidebar-link {
   justify-content: center;
   padding: 0;
@@ -155,7 +165,118 @@
 ======================================== */
 
 .sidebar-toggle:focus-visible,
+.sidebar-mobile-toggle:focus-visible,
+.sidebar-mobile-close:focus-visible,
 .sidebar-link:focus-visible {
   outline: 2px solid var(--color-primary-dark);
   outline-offset: 3px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  /* Botón hamburguesa */
+
+  .sidebar-mobile-toggle {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    font-size: 23px;
+    cursor: pointer;
+
+    box-shadow: var(--shadow-card);
+
+    z-index: 90;
+  }
+
+  /* Fondo superpuesto */
+
+  .sidebar-mobile-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: block;
+
+    border: none;
+    background-color: rgba(38, 27, 20, 0.4);
+
+    z-index: 110;
+  }
+
+  /* Menú lateral */
+
+  .admin-sidebar,
+  .admin-sidebar.expanded,
+  .admin-sidebar.collapsed {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 260px;
+    height: 100vh;
+    height: 100dvh;
+
+    padding: 20px 14px;
+
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+
+    border-right: 1px solid var(--color-sidebar-border);
+
+    z-index: 120;
+  }
+
+  .admin-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  /* Encabezado móvil */
+
+  .admin-sidebar .sidebar-header,
+  .admin-sidebar.collapsed .sidebar-header {
+    justify-content: space-between;
+    margin-bottom: 35px;
+  }
+
+  .admin-sidebar .sidebar-header h2,
+  .admin-sidebar.collapsed .sidebar-header h2 {
+    display: block;
+  }
+
+  /* Navegación móvil */
+
+  .admin-sidebar .sidebar-link,
+  .admin-sidebar.collapsed .sidebar-link {
+    justify-content: flex-start;
+    padding: 0 12px;
+  }
+
+  /* Ocultar botón de contraer */
+
+  .admin-sidebar .sidebar-toggle {
+    display: none;
+  }
+
+  /* Mostrar botón cerrar */
+
+  .admin-sidebar .sidebar-mobile-close {
+    display: flex;
+  }
 }

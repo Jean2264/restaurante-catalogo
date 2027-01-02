@@ -1,0 +1,1011 @@
+/* ========================================
+   INVENTARIO
+======================================== */
+
+.inventory-page {
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  overflow: hidden;
+}
+
+/* ========================================
+   ENCABEZADO
+======================================== */
+
+.inventory-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  flex-shrink: 0;
+}
+
+.inventory-title h1 {
+  margin: 0;
+
+  color: var(--color-text);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.inventory-title p {
+  margin: 6px 0 0;
+
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.inventory-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ========================================
+   BOTONES DEL ENCABEZADO
+======================================== */
+
+.btn-add-product {
+  height: 42px;
+  padding: 0 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  border: 1px solid var(--color-primary);
+  border-radius: 9px;
+
+  background-color: var(--color-primary);
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.btn-add-product:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.btn-add-product i {
+  font-size: 17px;
+}
+
+.btn-inventory-more {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+
+  font-size: 20px;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.btn-inventory-more:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+/* ========================================
+   MENÚ DESPLEGABLE
+======================================== */
+
+.inventory-more-container {
+  position: relative;
+}
+
+.inventory-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+
+  width: 190px;
+  padding: 6px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+
+  box-shadow: var(--shadow-card);
+
+  z-index: 100;
+}
+
+.inventory-dropdown button {
+  width: 100%;
+  padding: 11px 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: none;
+  border-radius: 7px;
+
+  background-color: transparent;
+  color: var(--color-text);
+
+  text-align: left;
+  font-size: 14px;
+
+  cursor: pointer;
+}
+
+.inventory-dropdown button:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+.inventory-dropdown i {
+  font-size: 16px;
+}
+
+/* ========================================
+   TARJETA PRINCIPAL
+======================================== */
+
+.inventory-card {
+  position: relative;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+
+  box-shadow: var(--shadow-card);
+
+  overflow: visible;
+}
+
+/* ========================================
+   FILTROS
+======================================== */
+
+.inventory-filters {
+  position: relative;
+  z-index: 5;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 16px;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inventory-filter-selects {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.inventory-filter {
+  width: 165px;
+  min-width: 0;
+}
+
+.inventory-filter .combobox-control {
+  height: 42px;
+
+  border-color: var(--color-border);
+  border-radius: 9px;
+
+  color: var(--color-text);
+  background-color: var(--color-surface);
+
+  transition: border-color 0.2s ease;
+}
+
+.inventory-filter .combobox-control:hover {
+  border-color: var(--color-primary);
+}
+
+.inventory-filter .combobox-control:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+}
+
+.inventory-filter .combobox-option:hover {
+  background-color: var(--color-primary-light);
+}
+
+.inventory-search {
+  flex: 1;
+  min-width: 120px;
+}
+
+.inventory-search .admin-searchbar {
+  max-width: none;
+  height: 42px;
+
+  border-color: var(--color-border);
+  border-radius: 9px;
+}
+
+.inventory-search .admin-searchbar:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(244, 119, 50, 0.12);
+}
+
+.btn-clear-filters {
+  height: 42px;
+  padding: 0 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-clear-filters:hover {
+  background-color: var(--color-card-secundary);
+}
+
+.btn-clear-filters i {
+  font-size: 16px;
+}
+
+/* ========================================
+   TABLA DE ESCRITORIO
+======================================== */
+
+.inventory-desktop {
+  display: block;
+}
+
+.inventory-table {
+  position: relative;
+  z-index: 1;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+.inventory-table .data-table-wrapper {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  border: none;
+  border-radius: 0;
+
+  background-color: transparent;
+}
+
+.inventory-table .data-table {
+  width: 100%;
+  min-width: 850px;
+
+  border-collapse: collapse;
+}
+
+/* Encabezados */
+
+.inventory-table .data-table th {
+  height: 48px;
+  padding: 0 15px;
+
+  background-color: var(--color-primary-light);
+
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+
+  border-bottom: 1px solid var(--color-border);
+
+  white-space: nowrap;
+}
+
+/* Celdas */
+
+.inventory-table .data-table td {
+  height: 62px;
+  padding: 8px 15px;
+
+  color: var(--color-text);
+  font-size: 13px;
+
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.inventory-table .data-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.inventory-table .data-table tbody tr:hover {
+  background-color: var(--color-background);
+}
+
+.inventory-table .data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ========================================
+   IMÁGENES DE ESCRITORIO
+======================================== */
+
+.product-image-placeholder {
+  width: 50px;
+  height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 8px;
+
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+
+  font-size: 19px;
+
+  object-fit: cover;
+}
+
+/* ========================================
+   NOMBRE Y DESCRIPCIÓN
+======================================== */
+
+.product-name-cell {
+  min-width: 190px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.product-name-cell span {
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.product-name-cell small {
+  display: block;
+
+  max-width: 250px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+/* ========================================
+   CATEGORÍA Y SUBCATEGORÍA
+======================================== */
+
+.product-category,
+.product-subcategory {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 10px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.product-category {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+.product-subcategory {
+  background-color: var(--color-card-secundary);
+  color: var(--color-text);
+}
+
+/* ========================================
+   PRECIO
+======================================== */
+
+.product-price {
+  color: var(--color-text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ========================================
+   ACCIONES
+======================================== */
+
+.inventory-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.inventory-actions button {
+  width: 35px;
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+
+  font-size: 15px;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.inventory-actions button:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary);
+}
+
+.inventory-actions button:last-child {
+  color: #c0392b;
+  background-color: #fce8e5;
+  border-color: transparent;
+}
+
+.inventory-actions button:last-child:hover {
+  background-color: #f8d5d0;
+  color: #a93226;
+}
+
+/* ========================================
+   LISTADO MÓVIL
+======================================== */
+
+.inventory-mobile-list {
+  display: none;
+}
+
+/* ========================================
+   PIE DE TABLA
+======================================== */
+
+.inventory-footer {
+  flex-shrink: 0;
+
+  min-height: 60px;
+  padding: 10px 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.inventory-record-count {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ========================================
+   ESTADO VACÍO
+======================================== */
+
+.inventory-table .data-table-empty {
+  height: 100px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* ========================================
+   MODAL DE ACCESO RÁPIDO
+======================================== */
+
+.inventory-modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background-color: rgba(38, 27, 20, 0.38);
+  backdrop-filter: blur(2px);
+
+  z-index: 1000;
+}
+
+.inventory-modal {
+  width: 100%;
+  max-width: 480px;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+
+  box-shadow: 0 15px 45px rgba(73, 51, 39, 0.18);
+
+  overflow: hidden;
+}
+
+.inventory-modal-header {
+  padding: 18px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inventory-modal-header h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 17px;
+}
+
+.inventory-modal-header button {
+  width: 34px;
+  height: 34px;
+
+  border: none;
+  border-radius: 7px;
+
+  background-color: transparent;
+  color: var(--color-text-secondary);
+
+  cursor: pointer;
+}
+
+.inventory-modal-header button:hover {
+  background-color: var(--color-primary-light);
+}
+
+.inventory-modal-content {
+  padding: 22px 20px;
+}
+
+.inventory-modal-content p {
+  margin: 0 0 8px;
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.inventory-modal-content span {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+/* ========================================
+   RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 1000px) and (min-width: 651px) {
+  .inventory-filters {
+    flex-wrap: wrap;
+  }
+
+  .inventory-filter-selects {
+    flex: 1;
+  }
+
+  .inventory-filter {
+    flex: 1;
+    width: auto;
+  }
+
+  .inventory-search {
+    flex-basis: 100%;
+    order: 2;
+  }
+
+  .btn-clear-filters {
+    order: 3;
+  }
+}
+
+/* ========================================
+   RESPONSIVE - MÓVIL
+======================================== */
+
+@media (max-width: 650px) {
+  .inventory-page {
+    gap: 15px;
+  }
+
+  /* Encabezado */
+
+  .inventory-header {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .inventory-title h1 {
+    font-size: 22px;
+  }
+
+  .inventory-title p {
+    max-width: 210px;
+    font-size: 12px;
+  }
+
+  .inventory-header-actions {
+    gap: 7px;
+  }
+
+  .btn-add-product {
+    width: 42px;
+    padding: 0;
+  }
+
+  .btn-add-product span {
+    display: none;
+  }
+
+  .btn-add-product i {
+    font-size: 19px;
+  }
+
+  .btn-inventory-more {
+    width: 40px;
+    height: 42px;
+  }
+
+  /* Tarjeta principal */
+
+  .inventory-card {
+    overflow: hidden;
+    border-radius: 11px;
+  }
+
+  /* Filtros */
+
+  .inventory-filters {
+    padding: 12px;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+
+  .inventory-filter-selects {
+    grid-column: 1 / -1;
+
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .inventory-filter {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .inventory-filter .combobox-control {
+    width: 100%;
+    height: 40px;
+    font-size: 12px;
+  }
+
+  .inventory-search {
+    grid-column: 1;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .inventory-search .admin-searchbar {
+    width: 100%;
+    height: 40px;
+  }
+
+  .btn-clear-filters {
+    grid-column: 2;
+
+    height: 40px;
+    padding: 0 11px;
+
+    font-size: 12px;
+  }
+
+  .btn-clear-filters i {
+    font-size: 15px;
+  }
+
+  /* Ocultar tabla */
+
+  .inventory-desktop {
+    display: none;
+  }
+
+  /* Mostrar tarjetas */
+
+  .inventory-mobile-list {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  /* Tarjeta de producto */
+
+  .inventory-product-card {
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 11px;
+
+    background-color: var(--color-surface);
+
+    box-shadow: 0 2px 8px rgba(73, 51, 39, 0.04);
+  }
+
+  /* Información principal */
+
+  .inventory-product-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+  }
+
+  .inventory-product-image {
+    width: 72px;
+    height: 72px;
+
+    flex-shrink: 0;
+
+    border-radius: 9px;
+
+    object-fit: cover;
+  }
+
+  .inventory-product-image-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+
+    font-size: 24px;
+  }
+
+  .inventory-product-info {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .inventory-product-info h3 {
+    margin: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: var(--color-text);
+
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .inventory-product-info p {
+    margin: 0;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    overflow: hidden;
+
+    color: var(--color-text-secondary);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .inventory-product-info strong {
+    margin-top: 2px;
+
+    color: var(--color-primary-dark);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  /* Categorías */
+
+  .inventory-product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .inventory-product-tags .product-category,
+  .inventory-product-tags .product-subcategory {
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+
+  /* Acciones */
+
+  .inventory-product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-top: 10px;
+
+    border-top: 1px solid var(--color-border);
+  }
+
+  .inventory-product-label {
+    color: var(--color-text-secondary);
+    font-size: 11px;
+  }
+
+  .inventory-actions {
+    gap: 8px;
+  }
+
+  .inventory-actions button {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* Estado vacío */
+
+  .inventory-mobile-empty {
+    padding: 35px 15px;
+
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  /* Footer */
+
+  .inventory-footer {
+    min-height: auto;
+
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .inventory-record-count {
+    white-space: normal;
+    text-align: center;
+    font-size: 11px;
+  }
+}
+
+/* ========================================
+   MÓVILES PEQUEÑOS
+======================================== */
+
+@media (max-width: 380px) {
+  .inventory-title h1 {
+    font-size: 20px;
+  }
+
+  .inventory-title p {
+    max-width: 170px;
+    font-size: 11px;
+  }
+
+  .inventory-product-image {
+    width: 62px;
+    height: 62px;
+  }
+
+  .inventory-product-card {
+    padding: 10px;
+  }
+
+  .inventory-filters {
+    padding: 9px;
+  }
+
+  .inventory-mobile-list {
+    padding: 9px;
+  }
+}
