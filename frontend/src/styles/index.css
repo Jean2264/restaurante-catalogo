@@ -1,0 +1,81 @@
+:root {
+  /* ========================================
+     COLORES PRINCIPALES
+  ======================================== */
+
+  --color-primary: #f47732;
+  --color-primary-dark: #d95f20;
+  --color-primary-light: #fff0df;
+  --color-select: #e96520;
+
+  /* ========================================
+     FONDOS Y SUPERFICIES
+  ======================================== */
+
+  --color-background: #fff8ef;
+  --color-surface: #ffffff;
+  --color-surface-secundary: #fff1e2;
+  --color-white-secundary: #fff3df;
+
+  /* ========================================
+     TEXTOS
+  ======================================== */
+
+  --color-text: #493327;
+  --color-text-readonly: #725746;
+  --color-text-secondary: #927b69;
+  --color-text-search: #493327;
+  --color-text-card: #493327;
+
+  /* ========================================
+     ESTADOS
+  ======================================== */
+
+  --color-success: #269653;
+  --color-background-success: #e8f6e9;
+  --color-disable: #a69a90;
+
+  /* ========================================
+     BORDES Y SOMBRAS
+  ======================================== */
+
+  --color-border: #f0dfce;
+  --shadow-card: 0 4px 14px rgba(73, 51, 39, 0.07);
+
+  /* ========================================
+     TARJETAS
+  ======================================== */
+
+  --color-button-card: rgba(244, 119, 50, 0.1);
+  --color-shadow-button-card: 1px solid rgba(244, 119, 50, 0.15);
+  --color-card-secundary: #ffe5c8;
+
+  /* ========================================
+     BUSCADOR
+  ======================================== */
+
+  --color-search: #493327;
+  --color-search-box: #ffffff;
+  --color-search-box-hover: #fff4e8;
+  --color-search-box-border: #f0dfce;
+  --color-button-search: #493327;
+  --color-button-search-disabled: #a69a9082;
+
+  /* ========================================
+     SIDEBAR
+  ======================================== */
+
+  --color-sidebar: #fff1e2;
+  --color-sidebar-text: #654633;
+  --color-sidebar-text-secondary: #927b69;
+  --color-sidebar-hover: #ffe3ca;
+  --color-sidebar-active: #f47732;
+  --color-sidebar-active-text: #ffffff;
+  --color-sidebar-border: #f0dfce;
+
+  /* ========================================
+     COMPATIBILIDAD
+  ======================================== */
+
+  --color-serch-box-hover: var(--color-search-box-hover);
+}
